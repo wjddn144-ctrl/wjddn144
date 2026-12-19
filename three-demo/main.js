@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -53,12 +54,12 @@ for (const m of [cube, sphere, torus]) {
   scene.add(m);
 }
 
-// 마우스에 따라 카메라 이동
-const mouse = { x: 0, y: 0 };
-addEventListener('pointermove', (e) => {
-  mouse.x = (e.clientX / innerWidth) * 2 - 1;
-  mouse.y = (e.clientY / innerHeight) * 2 - 1;
-});
+// 드래그로 회전, 휠로 확대/축소
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.minDistance = 3;
+controls.maxDistance = 14;
+controls.maxPolarAngle = Math.PI / 2 - 0.05; // 바닥 아래로 못 내려가게
 
 addEventListener('resize', () => {
   camera.aspect = innerWidth / innerHeight;
@@ -73,9 +74,7 @@ renderer.setAnimationLoop(() => {
   torus.rotation.set(t * 0.5, t * 0.3, 0);
   sphere.position.y = Math.sin(t * 2) * 0.4;
 
-  camera.position.x += (mouse.x * 2 - camera.position.x) * 0.05;
-  camera.position.y += (2 - mouse.y * 1.5 - camera.position.y) * 0.05;
-  camera.lookAt(0, 0, 0);
+  controls.update();
 
   renderer.render(scene, camera);
 });

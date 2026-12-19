@@ -10,11 +10,11 @@
     #hint { position: fixed; top: 12px; left: 12px; color: #fff; font: 14px system-ui; opacity: .7; }
   </style>
   <script type="importmap">
-    { "imports": { "three": "../node_modules/three/build/three.module.js" } }
+    { "imports": { "three": "../node_modules/three/build/three.module.js", "three/addons/": "../node_modules/three/examples/jsm/" } }
   </script>
 </head>
 <body>
-  <div id="hint">마우스를 움직여 시점을 바꿔 보세요</div>
+  <div id="hint">드래그: 회전 · 휠: 확대/축소 · 우클릭 드래그: 이동</div>
   <script type="module" src="./main.js"></script>
 </body>
 </html>
